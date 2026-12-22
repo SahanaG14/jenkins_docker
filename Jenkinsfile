@@ -2,9 +2,9 @@ pipeline {
     agent any
 
     environment {
-        PATH = "C:\\Users\\Sahana\\AppData\\Local\\Programs\\Python\\Python314;C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
-        IMAGE = "localhost:5000/student-demo-app"
-    }
+    PATH = "C:\\Users\\Sahana\\AppData\\Local\\Programs\\Python\\Python314;C:\\Users\\Sahana\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+    IMAGE = "localhost:5000/student-demo-app"
+}
 
     stages {
         stage('Checkout') {
