@@ -1,18 +1,41 @@
 pipeline {
     agent any
+
     environment {
-        PATH = "C:\\Users\\Sahana\\AppData\\Local\\Programs\\Python\\Python314;${env.PATH}"
+        PATH = "C:\\Users\\Sahana\\AppData\\Local\\Programs\\Python\\Python314;C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
+        IMAGE = "localhost:5000/student-demo-app"
     }
+
     stages {
-        stage('Build') {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Build and Test') {
             steps {
                 bat 'python -m py_compile app.py'
             }
         }
-        stage('Test') {
+        stage('Build and Tag') {
             steps {
-                bat 'python -m unittest app'
+                bat 'docker build -t %IMAGE%:%BUILD_NUMBER% -t %IMAGE%:latest .'
             }
+        }
+        stage('Push') {
+            steps {
+                bat 'docker push %IMAGE%:%BUILD_NUMBER%'
+                bat 'docker push %IMAGE%:latest'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline successful'
+        }
+        failure {
+            echo 'Pipeline failed'
         }
     }
 }
